@@ -6,6 +6,13 @@
 # Logs and databases #
 ######################
 *.log
+# ...but never LevelDB write-ahead logs in compendium packs (NNNNNN.log):
+# they can hold edits not yet compacted into .ldb files
+!packs/**/*.log
+# LevelDB runtime files: lock and human-readable info logs
+packs/**/LOCK
+packs/**/LOG
+packs/**/LOG.old
 *.sql
 *.sqlite
 TODO.md
